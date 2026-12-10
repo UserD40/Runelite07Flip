@@ -189,6 +189,7 @@ public class O7FlipPlugin extends Plugin
 	 */
 	private static final int GE_SETUP_PRICE_VARP = 5753;
 	private volatile boolean setupPriceVarpConfirmed;
+	private volatile long setupPriceVarp;
 
 	private int sellSetupArmedItemId = -1;
 
@@ -1647,7 +1648,13 @@ public class O7FlipPlugin extends Plugin
 	@Subscribe
 	public void onVarbitChanged(VarbitChanged event)
 	{
-		if (setupPriceVarpConfirmed || event.getVarpId() != GE_SETUP_PRICE_VARP || event.getLongValue() <= 0)
+		if (event.getVarpId() != GE_SETUP_PRICE_VARP)
+		{
+			return;
+		}
+		long value = event.getLongValue() != 0 ? event.getLongValue() : event.getValue();
+		setupPriceVarp = value;
+		if (setupPriceVarpConfirmed || value <= 0)
 		{
 			return;
 		}
@@ -1848,7 +1855,7 @@ public class O7FlipPlugin extends Plugin
 			return null;
 		}
 		boolean sell = isGeSellSetup();
-		long entered = client.getVarpLongValue(GE_SETUP_PRICE_VARP);
+		long entered = setupPriceVarp;
 		long key = (((long) itemId << 33) | (sell ? 1L << 32 : 0L)) ^ (entered * 0x9E3779B97F4A7C15L);
 		long now = System.currentTimeMillis();
 		if (key != confirmCheckKey || now - confirmCheckAtMs > 1000L)
@@ -1897,7 +1904,7 @@ public class O7FlipPlugin extends Plugin
 
 	public long geSetupOfferPrice()
 	{
-		long varp = setupPriceVarpConfirmed ? client.getVarpLongValue(GE_SETUP_PRICE_VARP) : -1L;
+		long varp = setupPriceVarpConfirmed ? setupPriceVarp : -1L;
 		int itemId = currentGeSetupItemId();
 		int key = itemId > 0 ? itemId * 2 + (isGeSellSetup() ? 1 : 0) : -1;
 		if (isGePriceEntryOpen())
