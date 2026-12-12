@@ -419,7 +419,7 @@ public class FlipItemPanel extends JPanel
 		return String.valueOf(amount);
 	}
 
-	private static String trim(String s)
+	public static String trim(String s)
 	{
 		int dot = s.indexOf('.');
 		if (dot < 0)

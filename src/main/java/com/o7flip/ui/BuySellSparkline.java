@@ -357,9 +357,9 @@ public class BuySellSparkline extends JPanel
 
 		int rightX = plotX - Y_LABEL_GAP;
 		g2.setColor(GRAY_LBL);
-		drawRightAligned(g2, fm, formatGpCompact(max), rightX, plotY + ascent / 2);
-		drawRightAligned(g2, fm, formatGpCompact(mid), rightX, plotY + plotH / 2 + ascent / 2);
-		drawRightAligned(g2, fm, formatGpCompact(min), rightX, plotY + plotH + ascent / 2);
+		drawRightAligned(g2, fm, FlipItemPanel.formatGpCompact(max), rightX, plotY + ascent / 2);
+		drawRightAligned(g2, fm, FlipItemPanel.formatGpCompact(mid), rightX, plotY + plotH / 2 + ascent / 2);
+		drawRightAligned(g2, fm, FlipItemPanel.formatGpCompact(min), rightX, plotY + plotH + ascent / 2);
 
 		int xLabelY = plotY + plotH + X_LABEL_HEIGHT - 2;
 		g2.drawString(xStartLabel, plotX, xLabelY);
@@ -371,37 +371,6 @@ public class BuySellSparkline extends JPanel
 	{
 		int textW = fm.stringWidth(text);
 		g2.drawString(text, rightX - textW, baselineY);
-	}
-
-	private static String formatGpCompact(long amount)
-	{
-		long abs = Math.abs(amount);
-		if (abs >= 1_000_000_000L)
-		{
-			return trim(String.format("%.2f", amount / 1_000_000_000.0)) + "B";
-		}
-		if (abs >= 1_000_000L)
-		{
-			return trim(String.format("%.2f", amount / 1_000_000.0)) + "M";
-		}
-		if (abs >= 1_000L)
-		{
-			return trim(String.format("%.1f", amount / 1_000.0)) + "K";
-		}
-		return String.valueOf(amount);
-	}
-
-	private static String trim(String s)
-	{
-		if (s.contains("."))
-		{
-			s = s.replaceAll("0+$", "");
-			if (s.endsWith("."))
-			{
-				s = s.substring(0, s.length() - 1);
-			}
-		}
-		return s;
 	}
 
 	private static void drawSeries(Graphics2D g2, Long[] series, int n, int plotX, int plotW, int plotY, int plotH, long min, long max, Color colour)

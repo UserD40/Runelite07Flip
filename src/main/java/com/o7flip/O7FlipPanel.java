@@ -2283,20 +2283,10 @@ public class O7FlipPanel extends PluginPanel
 	private static String formatCapital(long gp)
 	{
 		if (gp <= 0) return "0";
-		if (gp >= 1_000_000_000L) return trimZeros(String.format("%.2f", gp / 1_000_000_000.0)) + "B";
-		if (gp >= 1_000_000L)     return trimZeros(String.format("%.2f", gp / 1_000_000.0))     + "M";
-		if (gp >= 1_000L)         return trimZeros(String.format("%.1f", gp / 1_000.0))         + "K";
+		if (gp >= 1_000_000_000L) return FlipItemPanel.trim(String.format("%.2f", gp / 1_000_000_000.0)) + "B";
+		if (gp >= 1_000_000L)     return FlipItemPanel.trim(String.format("%.2f", gp / 1_000_000.0))     + "M";
+		if (gp >= 1_000L)         return FlipItemPanel.trim(String.format("%.1f", gp / 1_000.0))         + "K";
 		return String.valueOf(gp);
-	}
-
-	private static String trimZeros(String s)
-	{
-		int dot = s.indexOf('.');
-		if (dot < 0) return s;
-		int end = s.length();
-		while (end > dot && s.charAt(end - 1) == '0') end--;
-		if (end > dot && s.charAt(end - 1) == '.') end--;
-		return s.substring(0, end);
 	}
 
 	private boolean shouldShowTab(String name)
