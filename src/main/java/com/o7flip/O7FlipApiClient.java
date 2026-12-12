@@ -202,6 +202,20 @@ public class O7FlipApiClient
 		okHttpClient.newCall(builder.build()).enqueue(callback);
 	}
 
+	private void postJson(String url, String json, Callback callback)
+	{
+		Request.Builder builder = new Request.Builder()
+			.url(url)
+			.post(RequestBody.create(MEDIA_TYPE_JSON, json))
+			.header("User-Agent", USER_AGENT);
+		String key = sanitizedApiKey();
+		if (key != null)
+		{
+			builder.header("Authorization", "Bearer " + key);
+		}
+		okHttpClient.newCall(builder.build()).enqueue(callback);
+	}
+
 	private <T> void fetchPaged(String url, String label, String arrayKey,
 	                            JsonMapper<T> mapper, BiConsumer<List<T>, Integer> callback)
 	{
@@ -324,15 +338,7 @@ public class O7FlipApiClient
 		}
 		body.add("trades", arr);
 
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(body));
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/tracker/bulk")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-
-		okHttpClient.newCall(request).enqueue(new Callback()
+		postJson(BASE_URL + "/tracker/bulk", gson.toJson(body), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -465,17 +471,7 @@ public class O7FlipApiClient
 		}
 		JsonObject body = tradeJson(trade);
 
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(body));
-		Request.Builder builder = new Request.Builder()
-			.url(BASE_URL + "/tracker")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT);
-		String key = sanitizedApiKey();
-		if (key != null)
-		{
-			builder.header("Authorization", "Bearer " + key);
-		}
-		okHttpClient.newCall(builder.build()).enqueue(new Callback()
+		postJson(BASE_URL + "/tracker", gson.toJson(body), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -548,16 +544,7 @@ public class O7FlipApiClient
 			o.addProperty("source", e.source);
 			arr.add(o);
 		}
-		Request.Builder builder = new Request.Builder()
-			.url(BASE_URL + "/offers")
-			.post(RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(arr)))
-			.header("User-Agent", USER_AGENT);
-		String key = sanitizedApiKey();
-		if (key != null)
-		{
-			builder.header("Authorization", "Bearer " + key);
-		}
-		okHttpClient.newCall(builder.build()).enqueue(new Callback()
+		postJson(BASE_URL + "/offers", gson.toJson(arr), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -748,13 +735,7 @@ public class O7FlipApiClient
 		JsonObject body = new JsonObject();
 		body.addProperty("frozen_buy",  frozenBuy);
 		body.addProperty("frozen_sell", frozenSell);
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(body));
-		Request.Builder builder = new Request.Builder()
-			.url(BASE_URL + "/v2/item/" + itemId + "/freeze")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key);
-		okHttpClient.newCall(builder.build()).enqueue(new Callback()
+		postJson(BASE_URL + "/v2/item/" + itemId + "/freeze", gson.toJson(body), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -809,13 +790,7 @@ public class O7FlipApiClient
 			if (callback != null) callback.accept(false);
 			return;
 		}
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, "{}");
-		Request.Builder builder = new Request.Builder()
-			.url(BASE_URL + "/v2/item/" + itemId + "/unfreeze")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key);
-		okHttpClient.newCall(builder.build()).enqueue(new Callback()
+		postJson(BASE_URL + "/v2/item/" + itemId + "/unfreeze", "{}", new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -1515,15 +1490,7 @@ public class O7FlipApiClient
 			body.addProperty("min_profit_pct", minProfitPct);
 		}
 
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(body));
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/optimize")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-
-		okHttpClient.newCall(request).enqueue(new Callback()
+		postJson(BASE_URL + "/optimize", gson.toJson(body), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -1770,13 +1737,7 @@ public class O7FlipApiClient
 		if (key == null) { callback.accept(null); return; }
 		if (isRateLimited()) { callback.accept(null); return; }
 
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/optimize/active")
-			.get()
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-		okHttpClient.newCall(request).enqueue(new Callback()
+		fetch(BASE_URL + "/optimize/active", new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -1818,15 +1779,7 @@ public class O7FlipApiClient
 		if (session == null) { if (onComplete != null) onComplete.accept(false); return; }
 		if (isRateLimited()) { if (onComplete != null) onComplete.accept(false); return; }
 
-		String bodyJson = sessionToJson(session);
-		RequestBody body = RequestBody.create(MEDIA_TYPE_JSON, bodyJson);
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/optimize/active")
-			.post(body)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-		okHttpClient.newCall(request).enqueue(new Callback()
+		postJson(BASE_URL + "/optimize/active", sessionToJson(session), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -2010,13 +1963,7 @@ public class O7FlipApiClient
 		if (key == null) { callback.accept(null); return; }
 		if (isRateLimited()) { callback.accept(null); return; }
 
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/optimize/completed")
-			.get()
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-		okHttpClient.newCall(request).enqueue(new Callback()
+		fetch(BASE_URL + "/optimize/completed", new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -2056,14 +2003,7 @@ public class O7FlipApiClient
 		if (key == null || cp == null) { if (callback != null) callback.accept(null); return; }
 		if (isRateLimited()) { if (callback != null) callback.accept(null); return; }
 
-		RequestBody body = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(completedPositionToJson(cp)));
-		Request request = new Request.Builder()
-			.url(BASE_URL + "/optimize/completed")
-			.post(body)
-			.header("User-Agent", USER_AGENT)
-			.header("Authorization", "Bearer " + key)
-			.build();
-		okHttpClient.newCall(request).enqueue(new Callback()
+		postJson(BASE_URL + "/optimize/completed", gson.toJson(completedPositionToJson(cp)), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)
@@ -2153,19 +2093,7 @@ public class O7FlipApiClient
 		}
 		JsonObject body = new JsonObject();
 		body.add("sections", new JsonObject());
-		RequestBody requestBody = RequestBody.create(MEDIA_TYPE_JSON, gson.toJson(body));
-
-		Request.Builder builder = new Request.Builder()
-			.url(BASE_URL + "/v2/bundle")
-			.post(requestBody)
-			.header("User-Agent", USER_AGENT);
-		String key = sanitizedApiKey();
-		if (key != null)
-		{
-			builder.header("Authorization", "Bearer " + key);
-		}
-
-		okHttpClient.newCall(builder.build()).enqueue(new Callback()
+		postJson(BASE_URL + "/v2/bundle", gson.toJson(body), new Callback()
 		{
 			@Override
 			public void onFailure(Call call, IOException e)

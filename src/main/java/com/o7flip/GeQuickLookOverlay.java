@@ -70,6 +70,13 @@ public class GeQuickLookOverlay extends Overlay
 	private final O7FlipConfig config;
 	private final PanelComponent panel = new PanelComponent();
 
+	private BufferedImage cachedChart;
+	private ItemInsights cachedChartIns;
+	private String cachedChartPeriod;
+	private int cachedChartItemId;
+	private long cachedChartPrice;
+	private long cachedChartBoughtAt;
+
 	@Inject
 	public GeQuickLookOverlay(Client client, O7FlipPlugin plugin, O7FlipConfig config)
 	{
@@ -402,7 +409,19 @@ public class GeQuickLookOverlay extends Overlay
 			.build());
 
 		long boughtAt = plugin.boughtAt(snap.itemId);
-		BufferedImage chart = MiniChart.render(CHART_W, CHART_H, v.ins, plugin.chartPeriod(), snap.price, boughtAt);
+		String period = plugin.chartPeriod();
+		if (cachedChart == null || cachedChartIns != v.ins || cachedChartItemId != snap.itemId
+			|| cachedChartPrice != snap.price || cachedChartBoughtAt != boughtAt
+			|| !java.util.Objects.equals(cachedChartPeriod, period))
+		{
+			cachedChart         = MiniChart.render(CHART_W, CHART_H, v.ins, period, snap.price, boughtAt);
+			cachedChartIns      = v.ins;
+			cachedChartItemId   = snap.itemId;
+			cachedChartPrice    = snap.price;
+			cachedChartBoughtAt = boughtAt;
+			cachedChartPeriod   = period;
+		}
+		BufferedImage chart = cachedChart;
 		if (chart != null)
 		{
 			panel.getChildren().add(LineComponent.builder().left(" ").build());

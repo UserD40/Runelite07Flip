@@ -256,7 +256,7 @@ public class O7FlipPlugin extends Plugin
 		= new java.util.concurrent.ConcurrentHashMap<>();
 	private final java.util.Set<Integer> repriceInFlight
 		= java.util.concurrent.ConcurrentHashMap.newKeySet();
-	private static final long REPRICE_TTL_MS = 30_000L;
+	private static final long REPRICE_TTL_MS = 60_000L;
 
 	private static final long FREEZE_TTL_MS = 12L * 60L * 60L * 1000L;
 
@@ -2306,6 +2306,8 @@ public class O7FlipPlugin extends Plugin
 			return;
 		}
 
+		final boolean repriceConsumerVisible = geOffersInterfaceOpen()
+			|| (panel != null && panel.isShowing());
 		Map<Integer, com.o7flip.model.Models.ActiveOfferSnapshot> next = new HashMap<>();
 		long hash = 0L;
 		for (int slot = 0; slot < offers.length; slot++)
@@ -2322,8 +2324,11 @@ public class O7FlipPlugin extends Plugin
 				|| o.getState() == GrandExchangeOfferState.SELLING)
 			{
 				recordIfNewFills(o, slot);
-				getReprice(o.getItemId(), o.getState() == GrandExchangeOfferState.BUYING,
-					Math.max(1, o.getTotalQuantity() - o.getQuantitySold()), o.getPrice(), offerHeldMinutes(slot));
+				if (repriceConsumerVisible)
+				{
+					getReprice(o.getItemId(), o.getState() == GrandExchangeOfferState.BUYING,
+						Math.max(1, o.getTotalQuantity() - o.getQuantitySold()), o.getPrice(), offerHeldMinutes(slot));
+				}
 			}
 			hash = hash * 31 + slot;
 			hash = hash * 31 + o.getItemId();
@@ -2365,6 +2370,12 @@ public class O7FlipPlugin extends Plugin
 
 		final List<TradeRecord> snap = tradeHistory;
 		SwingUtilities.invokeLater(() -> panel.updateMyFlips(snap));
+	}
+
+	private boolean geOffersInterfaceOpen()
+	{
+		Widget first = client.getWidget(InterfaceID.GeOffers.INDEX_0);
+		return first != null && !first.isHidden();
 	}
 
 	private void leftAlignSlotLabels()
