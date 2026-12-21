@@ -442,10 +442,19 @@ public class GeQuickLookOverlay extends Overlay
 		}
 
 		Integer age = plugin.marketAgeMinutes(snap.itemId, snap.isBuy());
-		panel.getChildren().add(line("Market",
-			FlipItemPanel.formatGp(c.buyPrice, config.geExactGp()) + " > "
-				+ FlipItemPanel.formatGp(c.sellPrice, config.geExactGp())
-				+ (age != null ? " · " + ageCompact(age) : ""), INFO));
+		String ageText = age != null ? " · " + ageCompact(age) : "";
+		if (config.geExactGp())
+		{
+			panel.getChildren().add(line("Mkt buy",
+				FlipItemPanel.formatGp(c.buyPrice) + (snap.isBuy() ? ageText : ""), INFO));
+			panel.getChildren().add(line("Mkt sell",
+				FlipItemPanel.formatGp(c.sellPrice) + (snap.isBuy() ? "" : ageText), INFO));
+		}
+		else
+		{
+			panel.getChildren().add(line("Market", FlipItemPanel.formatGpCompact(c.buyPrice) + " > "
+				+ FlipItemPanel.formatGpCompact(c.sellPrice) + ageText, INFO));
+		}
 		panel.getChildren().add(line("Yours", FlipItemPanel.formatGp(snap.price) + " gp", Color.WHITE));
 		if (boughtAt > 0)
 		{

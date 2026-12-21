@@ -51,6 +51,7 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 	private static final Color CLEAR_BG    = new Color(0xC8302E);
 	private static final Color PRICE       = new Color(0x14358C);
 	private static final Color PRICE_HOVER = new Color(0x3A6BE6);
+	private static final int PRICE_GAP     = 12;
 
 	private final Client client;
 	private final O7FlipPlugin plugin;
@@ -169,7 +170,9 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 			totalChipW += c.w;
 		}
 
-		int priceTop = ib.y - 32 - chipH;
+		int n = chips.size();
+		int perRow = pricesPerRow(n, totalChipW, ib.width);
+		int priceTop = ib.y - 32 - (n + perRow - 1) / perRow * chipH;
 		int clearTop = priceTop - chipH - 8;
 		if (clearTop < 4)
 		{
@@ -190,20 +193,24 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 		graphics.drawString(clearLabel, clearX + padX, clearTop + chipH - fm.getDescent());
 		zones.add(new Zone(new Rectangle(clearX, clearTop, clearW, chipH), 0, true));
 
-		int n = chips.size();
 		int usableW = ib.width - 28;
-		int gap = n > 1 && usableW > totalChipW ? (usableW - totalChipW) / (n - 1) : 12;
-		int rowW = totalChipW + gap * (n - 1);
-		int cx = ib.x + (ib.width - rowW) / 2;
-		if (cx < 4)
+		int gap = perRow < n ? 24 : n > 1 && usableW > totalChipW ? (usableW - totalChipW) / (n - 1) : PRICE_GAP;
+		for (int from = 0; from < n; from += perRow)
 		{
-			cx = 4;
-		}
-		for (Chip c : chips)
-		{
-			drawPriceItem(graphics, fm, c.tag + " ", FlipItemPanel.formatGp(c.price, exact), "",
-				cx, priceTop, chipH, c.price);
-			cx += c.w + gap;
+			List<Chip> row = chips.subList(from, Math.min(n, from + perRow));
+			int rowW = gap * (row.size() - 1);
+			for (Chip c : row)
+			{
+				rowW += c.w;
+			}
+			int cx = Math.max(4, ib.x + (ib.width - rowW) / 2);
+			for (Chip c : row)
+			{
+				drawPriceItem(graphics, fm, c.tag + " ", FlipItemPanel.formatGp(c.price, exact), "",
+					cx, priceTop, chipH, c.price);
+				cx += c.w + gap;
+			}
+			priceTop += chipH;
 		}
 
 		long lastPrice = sell ? ins.current.sellPrice : ins.current.buyPrice;
@@ -219,6 +226,11 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 		}
 
 		return null;
+	}
+
+	static int pricesPerRow(int count, int totalWidth, int availableWidth)
+	{
+		return count > 2 && totalWidth + PRICE_GAP * (count - 1) > availableWidth ? 2 : count;
 	}
 
 	private void drawPriceItem(Graphics2D g, FontMetrics fm, String prefix, String value, String suffix,
