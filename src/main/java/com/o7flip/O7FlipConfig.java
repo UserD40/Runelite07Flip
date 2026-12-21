@@ -596,8 +596,8 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "geExactGp",
 		name = "Exact GP",
-		description = "Show exact amounts (7,369,625) instead of rounded ones (7.37M) on the chatbox price ladder "
-			+ "and the Quick Look panel.",
+		description = "Show exact prices and profits (7,369,625) instead of rounded ones (7.37M) in the sidebar, "
+			+ "on the chatbox price ladder and in the Quick Look panel.",
 		section = geSection,
 		position = 11
 	)

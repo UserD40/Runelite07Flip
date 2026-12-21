@@ -443,7 +443,7 @@ public class GeQuickLookOverlay extends Overlay
 
 		Integer age = plugin.marketAgeMinutes(snap.itemId, snap.isBuy());
 		String ageText = age != null ? " · " + ageCompact(age) : "";
-		if (config.geExactGp())
+		if (FlipItemPanel.isExactGp())
 		{
 			panel.getChildren().add(line("Mkt buy",
 				FlipItemPanel.formatGp(c.buyPrice) + (snap.isBuy() ? ageText : ""), INFO));

@@ -82,7 +82,7 @@ public class TradeRecordPanel extends JPanel
 		Color sideCol = fullyFilled ? SELL_COL : PART_COL;
 
 		String typeWord = trade.isBuy ? "Buy" : "Sell";
-		JLabel typeLabel = new JLabel(typeWord + " · " + FlipItemPanel.formatGpCompact(trade.priceEach) + " gp ea");
+		JLabel typeLabel = new JLabel(typeWord + " · " + FlipItemPanel.formatPrice(trade.priceEach) + " gp ea");
 		typeLabel.setFont(Fonts.SM);
 		typeLabel.setForeground(sideCol);
 		typeLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -118,6 +118,7 @@ public class TradeRecordPanel extends JPanel
 		qtyLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 		rightCol.add(qtyLabel);
 
+		JLabel resultLabel = null;
 		if (matchedProfit != null)
 		{
 			JLabel profitLabel = new JLabel(formatProfit(matchedProfit));
@@ -129,6 +130,7 @@ public class TradeRecordPanel extends JPanel
 				"Realised profit (" + FlipItemPanel.formatGp(matchedProfit) + " gp) — FIFO-matched against earlier buys");
 			rightCol.add(Box.createVerticalStrut(2));
 			rightCol.add(profitLabel);
+			resultLabel = profitLabel;
 		}
 		else if (!trade.isBuy)
 		{
@@ -145,6 +147,7 @@ public class TradeRecordPanel extends JPanel
 				+ "from the Total / Today / Best / Worst aggregates.</html>");
 			rightCol.add(Box.createVerticalStrut(2));
 			rightCol.add(phantomLabel);
+			resultLabel = phantomLabel;
 		}
 
 		int colW = qtyLabel.getFontMetrics(Fonts.SM_BOLD).stringWidth(total + " / " + total);
@@ -156,7 +159,18 @@ public class TradeRecordPanel extends JPanel
 
 		add(iconLabel, BorderLayout.WEST);
 		add(textCol,   BorderLayout.CENTER);
-		add(rightCol,  BorderLayout.EAST);
+		if (!FlipItemPanel.isExactGp())
+		{
+			add(rightCol, BorderLayout.EAST);
+		}
+		else
+		{
+			textCol.add(FlipItemPanel.splitRow(nameLabel, qtyLabel), 0);
+			if (resultLabel != null)
+			{
+				textCol.add(FlipItemPanel.splitRow(dateLabel, resultLabel));
+			}
+		}
 
 		ClickRouter.attachInsightsOnly(this, plugin, trade.itemId, trade.name);
 
@@ -166,7 +180,7 @@ public class TradeRecordPanel extends JPanel
 	private static String formatProfit(long profit)
 	{
 		String prefix = profit > 0 ? "+" : "";
-		return prefix + FlipItemPanel.formatGpCompact(profit) + " gp";
+		return prefix + FlipItemPanel.formatPrice(profit) + " gp";
 	}
 
 	private static Color profitColor(long profit)

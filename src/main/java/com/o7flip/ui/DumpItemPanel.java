@@ -91,7 +91,7 @@ public class DumpItemPanel extends JPanel
 		textPanel.add(nameRow);
 		textPanel.add(Box.createVerticalStrut(3));
 
-		JLabel buyLbl = new JLabel("Buy: " + FlipItemPanel.formatGpCompact(item.buyPrice));
+		JLabel buyLbl = new JLabel("Buy: " + FlipItemPanel.formatPrice(item.buyPrice));
 		buyLbl.setFont(Fonts.SM);
 		buyLbl.setForeground(stale ? UNVERIFIED_FG : new Color(0xFF7070));
 		buyLbl.setToolTipText("Recommended buy price (post-tax): " + FlipItemPanel.formatGp(item.buyPrice) + " gp");

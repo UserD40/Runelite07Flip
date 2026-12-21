@@ -77,6 +77,7 @@ public class InsightsPanel extends JPanel
 	private int desiredChartPeriodIdx = -1;
 
 	private BuySellSparkline sparkline;
+	private static final int ROW_FIT_WIDTH = 185;
 	private JLabel offerLegend;
 	private java.util.Map<Integer, ActiveOfferSnapshot> lastOffers = Collections.emptyMap();
 	private int  lastSetupItemId = -1;
@@ -234,11 +235,11 @@ public class InsightsPanel extends JPanel
 			JLabel sub;
 			if (item.flip07Score != null)
 			{
-				sub = new JLabel("Score " + item.flip07Score + " · " + FlipItemPanel.formatGpCompact(item.profit) + " gp profit");
+				sub = new JLabel("Score " + item.flip07Score + " · " + FlipItemPanel.formatPrice(item.profit) + " gp profit");
 			}
 			else
 			{
-				sub = new JLabel(FlipItemPanel.formatGpCompact(item.profit) + " gp profit");
+				sub = new JLabel(FlipItemPanel.formatPrice(item.profit) + " gp profit");
 			}
 			sub.setFont(Fonts.SM);
 			sub.setForeground(new Color(0xC4A052));
@@ -902,12 +903,12 @@ public class InsightsPanel extends JPanel
 			panel.add(row("No range data", "—"));
 			return panel;
 		}
-		panel.add(rowText("24h", FlipItemPanel.formatGpCompact(r.low24h) + " — " + FlipItemPanel.formatGpCompact(r.high24h), Color.WHITE));
+		panel.add(rowText("24h", FlipItemPanel.formatPrice(r.low24h) + " — " + FlipItemPanel.formatPrice(r.high24h), Color.WHITE));
 		if (r.low7d > 0 || r.high7d > 0)
 		{
-			panel.add(rowText("7d", FlipItemPanel.formatGpCompact(r.low7d) + " — " + FlipItemPanel.formatGpCompact(r.high7d), Color.WHITE));
+			panel.add(rowText("7d", FlipItemPanel.formatPrice(r.low7d) + " — " + FlipItemPanel.formatPrice(r.high7d), Color.WHITE));
 		}
-		panel.add(rowText("90d", FlipItemPanel.formatGpCompact(r.low90d) + " — " + FlipItemPanel.formatGpCompact(r.high90d), Color.WHITE));
+		panel.add(rowText("90d", FlipItemPanel.formatPrice(r.low90d) + " — " + FlipItemPanel.formatPrice(r.high90d), Color.WHITE));
 		if (r.position90dPct != null)
 		{
 			panel.add(rowText("90d position", String.format("%.0f%% of range", r.position90dPct), rangePositionColor(r.position90dPct)));
@@ -975,7 +976,7 @@ public class InsightsPanel extends JPanel
 		if (ind.ma7d != null && ind.ma30d != null)
 		{
 			panel.add(rowText("MA 7d / 30d",
-				FlipItemPanel.formatGpCompact(ind.ma7d) + " / " + FlipItemPanel.formatGpCompact(ind.ma30d),
+				FlipItemPanel.formatPrice(ind.ma7d) + " / " + FlipItemPanel.formatPrice(ind.ma30d),
 				Color.WHITE));
 			any = true;
 		}
@@ -1294,7 +1295,7 @@ public class InsightsPanel extends JPanel
 		legend.setBorder(new EmptyBorder(4, 0, 0, 0));
 		legend.setAlignmentX(Component.LEFT_ALIGNMENT);
 		legend.add(left, BorderLayout.WEST);
-		legend.add(offerLegend, BorderLayout.EAST);
+		legend.add(offerLegend, FlipItemPanel.isExactGp() ? BorderLayout.SOUTH : BorderLayout.EAST);
 		panel.add(legend);
 		applyOfferLines();
 
@@ -1364,13 +1365,13 @@ public class InsightsPanel extends JPanel
 				&& (o.state == GrandExchangeOfferState.BUYING || o.state == GrandExchangeOfferState.SELLING))
 			{
 				prices.add(o.price);
-				labels.add((o.isBuy() ? "Your buy " : "Your sell ") + FlipItemPanel.formatGpCompact(o.price));
+				labels.add((o.isBuy() ? "Your buy " : "Your sell ") + FlipItemPanel.formatPrice(o.price));
 			}
 		}
 		if (lastSetupItemId == currentItemId && lastSetupPrice > 0)
 		{
 			prices.add(lastSetupPrice);
-			labels.add("Your offer " + FlipItemPanel.formatGpCompact(lastSetupPrice));
+			labels.add("Your offer " + FlipItemPanel.formatPrice(lastSetupPrice));
 		}
 		long[] p = new long[prices.size()];
 		for (int i = 0; i < p.length; i++)
@@ -1382,7 +1383,7 @@ public class InsightsPanel extends JPanel
 		if (offerLegend != null)
 		{
 			String bought = boughtAt > 0 ? "<font color='#FFD23F'>■ Bought at "
-				+ FlipItemPanel.formatGpCompact(boughtAt) + "</font>" + (labels.isEmpty() ? "" : "<br>") : "";
+				+ FlipItemPanel.formatPrice(boughtAt) + "</font>" + (labels.isEmpty() ? "" : "<br>") : "";
 			offerLegend.setText(bought.isEmpty() && labels.isEmpty() ? "" : "<html><div align='right'>" + bought
 				+ (labels.isEmpty() ? "" : "■ " + String.join("<br>■ ", labels)) + "</div></html>");
 		}
@@ -1426,14 +1427,14 @@ public class InsightsPanel extends JPanel
 		if (p.band30d != null)
 		{
 			panel.add(rowText("30 days",
-				FlipItemPanel.formatGpCompact(p.band30d.low) + " — " + FlipItemPanel.formatGpCompact(p.band30d.high)
+				FlipItemPanel.formatPrice(p.band30d.low) + " — " + FlipItemPanel.formatPrice(p.band30d.high)
 					+ " (" + Math.round(p.band30d.hitRate * 100) + "%)",
 				Color.WHITE));
 		}
 		if (p.band3m != null)
 		{
 			panel.add(rowText("3 months",
-				FlipItemPanel.formatGpCompact(p.band3m.low) + " — " + FlipItemPanel.formatGpCompact(p.band3m.high)
+				FlipItemPanel.formatPrice(p.band3m.low) + " — " + FlipItemPanel.formatPrice(p.band3m.high)
 					+ " (" + Math.round(p.band3m.hitRate * 100) + "%)",
 				Color.WHITE));
 		}
@@ -1520,7 +1521,13 @@ public class InsightsPanel extends JPanel
 		v.setForeground(valueColor);
 
 		row.add(l, BorderLayout.WEST);
-		row.add(v, BorderLayout.EAST);
+		boolean stack = FlipItemPanel.isExactGp()
+			&& l.getPreferredSize().width + v.getPreferredSize().width > ROW_FIT_WIDTH;
+		row.add(v, stack ? BorderLayout.SOUTH : BorderLayout.EAST);
+		if (stack)
+		{
+			row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+		}
 		return row;
 	}
 

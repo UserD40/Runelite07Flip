@@ -53,12 +53,13 @@ public class DipItemPanel extends JPanel
 		nameRow.add(nameLabel, BorderLayout.CENTER);
 		nameRow.add(badge, BorderLayout.EAST);
 
+		boolean avgBelow = item.avg24hBuy != null && FlipItemPanel.isExactGp();
 		String ref = item.avg24hBuy != null
-			? "  <font color='#888888'>· 24h avg: </font><font color='#FFE07A'>"
-				+ FlipItemPanel.formatGpCompact(item.avg24hBuy) + "</font>"
+			? (avgBelow ? "" : "  ") + "<font color='#888888'>" + (avgBelow ? "" : "· ") + "24h avg: </font><font color='#FFE07A'>"
+				+ FlipItemPanel.formatPrice(item.avg24hBuy) + "</font>"
 			: "";
 		JLabel priceRow = new JLabel("<html><font color='#FF7070'><b>Buy:</b> "
-			+ FlipItemPanel.formatGpCompact(item.buyPrice) + "</font>" + ref + "</html>");
+			+ FlipItemPanel.formatPrice(item.buyPrice) + "</font>" + (avgBelow ? "" : ref) + "</html>");
 		priceRow.setFont(Fonts.SM);
 		priceRow.setToolTipText("<html><b>" + FlipItemPanel.escapeHtml(item.name) + "</b><br>"
 			+ "Current buy: <font color='#FF7070'>" + FlipItemPanel.formatGp(item.buyPrice) + "</font>"
@@ -74,10 +75,16 @@ public class DipItemPanel extends JPanel
 			signalLabel.setToolTipText("Buy is " + pct + "% below the 24h average.");
 		}
 
-		JPanel textPanel = new JPanel(new GridLayout(3, 1, 0, 2));
+		JPanel textPanel = new JPanel(new GridLayout(0, 1, 0, 2));
 		textPanel.setBackground(bg);
 		textPanel.add(nameRow);
 		textPanel.add(priceRow);
+		if (avgBelow)
+		{
+			JLabel avgLabel = new JLabel("<html>" + ref + "</html>");
+			avgLabel.setFont(Fonts.SM);
+			textPanel.add(avgLabel);
+		}
 		textPanel.add(signalLabel);
 
 		add(iconLabel, BorderLayout.WEST);

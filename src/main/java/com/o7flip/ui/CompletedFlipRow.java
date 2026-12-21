@@ -66,9 +66,10 @@ public class CompletedFlipRow extends JPanel
 
 		long avgBuy  = flip.quantity > 0 ? flip.buyTotal  / flip.quantity : 0L;
 		long avgSell = flip.quantity > 0 ? flip.sellTotal / flip.quantity : 0L;
+		boolean exact = FlipItemPanel.isExactGp();
 		JLabel detailLabel = new JLabel(
-			flip.quantity + " × " + FlipItemPanel.formatGpCompact(avgBuy)
-				+ " → " + FlipItemPanel.formatGpCompact(avgSell));
+			flip.quantity + " × " + FlipItemPanel.formatPrice(avgBuy)
+				+ (exact ? "" : " → " + FlipItemPanel.formatPrice(avgSell)));
 		detailLabel.setFont(Fonts.SM);
 		detailLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
 
@@ -76,15 +77,14 @@ public class CompletedFlipRow extends JPanel
 		dateLabel.setFont(Fonts.SM);
 		dateLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
 
-		JPanel textPanel = new JPanel(new GridLayout(3, 1, 0, 2));
+		JPanel textPanel = new JPanel(new GridLayout(0, 1, 0, 2));
 		textPanel.setBackground(bg);
 		textPanel.add(nameLabel);
 		textPanel.add(detailLabel);
-		textPanel.add(dateLabel);
 
 		String prefix = flip.profit > 0 ? "+" : "";
 		JLabel profitLabel = new JLabel(
-			prefix + FlipItemPanel.formatGpCompact(flip.profit) + " gp", SwingConstants.RIGHT);
+			prefix + FlipItemPanel.formatPrice(flip.profit) + " gp", SwingConstants.RIGHT);
 		profitLabel.setFont(Fonts.SM_BOLD);
 		profitLabel.setForeground(profitColor(flip.profit));
 		profitLabel.setToolTipText(String.format(
@@ -103,7 +103,19 @@ public class CompletedFlipRow extends JPanel
 
 		add(iconLabel,   BorderLayout.WEST);
 		add(textPanel,   BorderLayout.CENTER);
-		add(profitLabel, BorderLayout.EAST);
+		if (exact)
+		{
+			JLabel sellLabel = new JLabel("→ " + FlipItemPanel.formatPrice(avgSell));
+			sellLabel.setFont(Fonts.SM);
+			sellLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
+			textPanel.add(sellLabel);
+			textPanel.add(FlipItemPanel.splitRow(dateLabel, profitLabel));
+		}
+		else
+		{
+			textPanel.add(dateLabel);
+			add(profitLabel, BorderLayout.EAST);
+		}
 
 		ClickRouter.attachInsightsOnly(this, plugin, flip.itemId, flip.name);
 

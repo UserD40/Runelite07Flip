@@ -1080,6 +1080,7 @@ public class O7FlipPlugin extends Plugin
 	@Override
 	protected void startUp() throws Exception
 	{
+		FlipItemPanel.setExactGp(config.geExactGp());
 		panel = injector.getInstance(O7FlipPanel.class);
 
 		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "icon.png");
@@ -2082,6 +2083,12 @@ public class O7FlipPlugin extends Plugin
 		{
 			final List<TradeRecord> snap = tradeHistory;
 			SwingUtilities.invokeLater(() -> panel.updateMyFlips(snap));
+			return;
+		}
+		if ("geExactGp".equals(key))
+		{
+			FlipItemPanel.setExactGp(config.geExactGp());
+			SwingUtilities.invokeLater(panel::refreshPrices);
 			return;
 		}
 		if ("nextFlipSendCash".equals(key))
