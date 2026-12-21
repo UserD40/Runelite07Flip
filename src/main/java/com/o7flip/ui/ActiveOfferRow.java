@@ -87,7 +87,8 @@ public class ActiveOfferRow extends JPanel
 		boolean fullyFilled = offer.totalQuantity > 0 && offer.quantitySold >= offer.totalQuantity;
 		Color barCol = fullyFilled ? SELL_COL : sideCol;
 
-		yourLabel      = smallLabel(FlipItemPanel.formatGpCompact(offer.price), barCol);
+		boolean exact  = FlipItemPanel.isExactGp();
+		yourLabel      = smallLabel(FlipItemPanel.formatPrice(offer.price), barCol);
 		liveLabel      = smallLabel("", MARKET_COL);
 		marketAgeLabel = smallLabel("", MARKET_COL);
 		JPanel priceLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
@@ -98,7 +99,10 @@ public class ActiveOfferRow extends JPanel
 		priceRow.setOpaque(false);
 		priceRow.setAlignmentX(Component.LEFT_ALIGNMENT);
 		priceRow.add(priceLeft,      BorderLayout.WEST);
-		priceRow.add(marketAgeLabel, BorderLayout.EAST);
+		if (!exact)
+		{
+			priceRow.add(marketAgeLabel, BorderLayout.EAST);
+		}
 		priceRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, priceRow.getPreferredSize().height));
 
 		O7FlipConfig cfg = plugin != null ? plugin.getConfig() : null;
@@ -113,6 +117,11 @@ public class ActiveOfferRow extends JPanel
 		textCol.add(nameLabel);
 		textCol.add(javax.swing.Box.createVerticalStrut(2));
 		textCol.add(priceRow);
+		if (exact)
+		{
+			marketAgeLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+			textCol.add(marketAgeLabel);
+		}
 		textCol.add(javax.swing.Box.createVerticalStrut(4));
 		textCol.add(bar);
 
@@ -147,7 +156,7 @@ public class ActiveOfferRow extends JPanel
 		bar.setLabels(counter, own);
 		com.o7flip.model.Models.ItemInsights.Current c = current();
 		long live = c == null ? 0L : (offer.isBuy() ? c.buyPrice : c.sellPrice);
-		String liveCompact = FlipItemPanel.formatGpCompact(live);
+		String liveCompact = FlipItemPanel.formatPrice(live);
 		liveLabel.setText(live <= 0 ? ""
 			: live == offer.price ? " · same"
 			: liveCompact.equals(yourLabel.getText()) ? " · " + FlipItemPanel.formatGp(live)
@@ -160,7 +169,7 @@ public class ActiveOfferRow extends JPanel
 		}
 		marketAgeLabel.setText(showAge && mins != null
 			? (offer.isBuy() ? "Last buy " : "Last sale ") + O7FlipPlugin.ageFromMinutes(mins)
-			: "");
+			: FlipItemPanel.isExactGp() ? " " : "");
 	}
 
 	private com.o7flip.model.Models.ItemInsights.Current current()

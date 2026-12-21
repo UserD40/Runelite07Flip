@@ -40,58 +40,56 @@ public interface O7FlipConfig extends Config
 
 	@ConfigSection(
 		name = "General",
-		description = "Your 07flip.com API key and how often data is refreshed.",
+		description = "Your API key and the main settings.",
 		position = 0
 	)
 	String generalSection = "general";
 
 	@ConfigSection(
 		name = "Item tab",
-		description = "Show or hide individual sections of the Item insights tab.",
+		description = "Choose what the Item tab shows.",
 		position = 2
 	)
 	String itemTabSection = "itemtab";
 
 	@ConfigSection(
-		name = "Price entry",
-		description = "What happens when you set a price on the GE offer screen — auto-fill, the "
-			+ "'Enter price' highlight, and the price ladder drawn above the chatbox.",
+		name = "Setting a GE price",
+		description = "Help with entering prices and quantities on the Grand Exchange.",
 		position = 3
 	)
 	String geSection = "ge";
 
 	@ConfigSection(
-		name = "GE price overlay",
-		description = "The movable 07Flip panel shown on the GE offer setup screen, and which rows it lists.",
+		name = "GE price panel",
+		description = "The movable panel shown while you set up a GE offer.",
 		position = 4
 	)
 	String geOverlaySection = "geoverlay";
 
 	@ConfigSection(
-		name = "GE offer slots",
-		description = "What 07Flip draws on the eight Grand Exchange offer boxes — Quick Look, the "
-			+ "time-on-sale timer, border colours, and the text on each offer's progress bar.",
+		name = "GE offers",
+		description = "What 07Flip shows on your active GE offers.",
 		position = 5
 	)
 	String geSlotsSection = "geslots";
 
 	@ConfigSection(
 		name = "Inventory",
-		description = "Helpers shown on items in your inventory.",
+		description = "What 07Flip shows on items in your inventory.",
 		position = 6
 	)
 	String inventorySection = "inventory";
 
 	@ConfigSection(
-		name = "GP drop animation",
-		description = "The fading +X gp / -X gp drop shown when a flip completes — position, font and colours.",
+		name = "GP drops",
+		description = "The profit or loss shown on screen when a flip completes.",
 		position = 7
 	)
 	String gpDropSection = "gpdrop";
 
 	@ConfigSection(
-		name = "Trade tracker",
-		description = "Options for the local trade history and sharing it with 07flip.com.",
+		name = "Trade sync",
+		description = "Whether your trades are sent to 07flip.com.",
 		position = 8
 	)
 	String trackerSection = "tracker";
@@ -99,7 +97,8 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "apiKey",
 		name = "API key",
-		description = "Your 07flip.com API key. To get it: sign up at 07flip.com, then visit 07flip.com/account and copy your API key. Paste it here to connect your account. Your completed Grand Exchange trades are then synced to your Tracker page; no account name or other player data is ever sent. Untick \"Sync trade data with 07flip.com\" under Trade tracker to keep your trades on this machine only.",
+		description = "Links the plugin to your 07flip.com account.<br>"
+			+ "Get your key at 07flip.com/account and paste it here.",
 		secret = true,
 		section = generalSection,
 		position = 0
@@ -130,11 +129,10 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showInGameOverlays",
-		name = "Show 07Flip overlays in-game",
-		description = "<html>Master switch for everything 07Flip draws on the game screen — the GE price "
-			+ "overlay, offer-slot decorations, the chatbox price ladder, inventory tooltips and the GP drop.<br>"
-			+ "<b>Turn this off if another flipping plugin's overlay overlaps ours.</b> The sidebar panel "
-			+ "keeps working exactly as before.</html>",
+		name = "Show in-game overlays",
+		description = "Shows everything 07Flip draws on the game screen.<br>"
+			+ "Turn this off if it clashes with another plugin. The sidebar still<br>"
+			+ "works.",
 		section = generalSection,
 		position = 2
 	)
@@ -171,9 +169,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "capitalFilterDisabled",
-		name = "Disable capital filter",
-		description = "<html>Permanently turn off the sidebar Capital filter. While checked, every flip is shown "
-			+ "regardless of your capital and the sidebar On/Off toggle cannot re-enable it.</html>",
+		name = "Turn off capital filter",
+		description = "Shows every flip, even ones you can't afford.<br>"
+			+ "The Capital switch in the sidebar stays off while this is ticked.",
 		section = generalSection,
 		position = 3
 	)
@@ -185,8 +183,8 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "showNextFlip",
 		name = "Show Next flip",
-		description = "Add a Next flip / All flips switch to the Flips tab. Next flip: pick a strategy and a time, and it "
-			+ "suggests what to buy for the cash you are carrying.",
+		description = "Adds a Next flip button to the Flips tab.<br>"
+			+ "It suggests what to buy with the cash you have.",
 		section = generalSection,
 		position = 5
 	)
@@ -198,9 +196,9 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "nextFlipSendCash",
 		name = "Size Next flip to your cash",
-		description = "<html>Reads the coins and platinum tokens in your inventory and bank (plus gp in GE buy offers) "
-			+ "to size Next flip suggestions. <b>Only a rough tier such as 25M is sent to 07flip.com, never the exact "
-			+ "amount.</b> Untick to keep it on this machine; suggestions are then sized locally only.</html>",
+		description = "Uses your coins, platinum tokens and buy offers to pick better flips.<br>"
+			+ "Only a rough amount, such as 25M, is sent to 07flip.com.<br>"
+			+ "When off, nothing is sent and the quantity is worked out on your PC.",
 		section = generalSection,
 		position = 6
 	)
@@ -291,11 +289,9 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "autoFillGePrice",
 		name = "Auto-fill GE price",
-		description = "<html>Automatically type the recommended price into the GE custom price input "
-			+ "when you set up a buy or sell, and when you pick a price from the overlay. Also fills the "
-			+ "quantity of a Next flip buy.<br>"
-			+ "Turn this off to enter every price yourself — the plugin will not write to the GE "
-			+ "price field. The overlay still shows the recommended buy/sell prices for reference.</html>",
+		description = "Types the price for you when you set up a GE offer.<br>"
+			+ "Also fills in the quantity for Next flip buys.<br>"
+			+ "You still confirm every offer yourself.",
 		section = geSection,
 		position = 0
 	)
@@ -306,8 +302,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeOfferOverlay",
-		name = "Show price overlay",
-		description = "Show a movable 07Flip overlay on the GE setup screen with recommended buy/sell prices for the current item. Right-click the overlay and pick a price to auto-fill the custom price input.",
+		name = "Show price panel",
+		description = "Shows 07Flip's buy and sell prices while you set up a GE offer.<br>"
+			+ "Drag it to move it. Right-click it to use a price.",
 		section = geOverlaySection,
 		position = 0
 	)
@@ -318,8 +315,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGePriceHint",
-		name = "Highlight 'Enter price' button",
-		description = "Show the yellow highlight around the Enter price button after you right-click a flip in the panel.",
+		name = "Highlight 'Enter price'",
+		description = "Highlights the Enter price button after you pick a flip in the sidebar.",
 		section = geSection,
 		position = 2
 	)
@@ -331,8 +328,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "tintGeConfirm",
 		name = "Colour the Confirm button",
-		description = "On the GE offer setup, tint Confirm red while the entered price is not one of the plugin's "
-			+ "suggested prices, and green once it is.",
+		description = "Green when your price matches a 07Flip price, red when it doesn't.",
 		section = geSection,
 		position = 7
 	)
@@ -343,8 +339,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showInventoryTooltip",
-		name = "Show cost basis tooltip",
-		description = "Hover an item in inventory to see your cost basis and 07Flip's recommended sell price.",
+		name = "Show what you paid",
+		description = "Hover over an item to see what you paid and 07Flip's sell price.",
 		section = inventorySection,
 		position = 0
 	)
@@ -355,8 +351,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeOverlayBuyLimit",
-		name = "Show Buy limit row",
-		description = "Show the 4-hour GE buy limit inside the GE setup overlay.",
+		name = "Show buy limit",
+		description = "Shows the item's 4-hour buy limit in the price panel.",
 		section = geOverlaySection,
 		position = 2
 	)
@@ -368,7 +364,8 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "showGeOverlayChart",
 		name = "Show 24h chart",
-		description = "Show the compact 24h buy/sell sparkline inside the GE setup overlay. Turn off for a much smaller overlay.",
+		description = "Shows a small price chart in the price panel.<br>"
+			+ "Turn this off to make the panel smaller.",
 		section = geOverlaySection,
 		position = 4
 	)
@@ -379,9 +376,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeQuickLook",
-		name = "Quick Look on offers",
-		description = "Colour-code each active GE slot by whether your price is competitive, and hover a slot for "
-			+ "a preview comparing your offer to 07Flip prices with what to set it to.",
+		name = "Colour offers by price",
+		description = "Colours each GE offer by how good your price is right now.",
 		section = geSlotsSection,
 		position = 0
 	)
@@ -392,9 +388,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeSlotTimer",
-		name = "Time-on-sale timer",
-		description = "Show how long each active GE offer has been listed, in the top-right of the slot. "
-			+ "Replaces the timer from other flipping plugins.",
+		name = "Show offer timer",
+		description = "Shows how long each offer has been up.",
 		section = geSlotsSection,
 		position = 5
 	)
@@ -405,8 +400,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geTimerWhiteMins",
-		name = "Timer white after (min)",
-		description = "The time-on-sale timer turns to the borderline colour once an offer has been listed this many minutes.",
+		name = "Getting old after (min)",
+		description = "The timer changes to the Close price colour after this many minutes.",
 		section = geSlotsSection,
 		position = 6
 	)
@@ -417,8 +412,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geTimerRedMins",
-		name = "Timer red after (min)",
-		description = "The time-on-sale timer turns to the off-market colour once an offer has been listed this many minutes.",
+		name = "Very old after (min)",
+		description = "The timer changes to the Bad price colour after this many minutes.",
 		section = geSlotsSection,
 		position = 7
 	)
@@ -429,8 +424,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geTimerCompact",
-		name = "Timer compact (HH:MM)",
-		description = "Show the time-on-sale timer as HH:MM instead of HH:MM:SS (hides the seconds).",
+		name = "Hide timer seconds",
+		description = "Shows the timer as 01:25 instead of 01:25:30.",
 		section = geSlotsSection,
 		position = 8
 	)
@@ -441,9 +436,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeQuickLookTooltip",
-		name = "Quick Look hover panel",
-		description = "Show the hover panel (prices, trend, suggestion, progress) when hovering an active GE slot. "
-			+ "Turn off to keep only the slot colour-coding and timer.",
+		name = "Show Quick Look on hover",
+		description = "Hover over an offer to see live prices and a suggested price.",
 		section = geSlotsSection,
 		position = 1
 	)
@@ -454,8 +448,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geBorderGood",
-		name = "Competitive colour",
-		description = "Border, icon and timer colour when your price is competitive (or the offer is fresh).",
+		name = "Good price colour",
+		description = "Used when your price is competitive or the offer is new.",
 		section = geSlotsSection,
 		position = 2
 	)
@@ -466,8 +460,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geBorderMid",
-		name = "Borderline colour",
-		description = "Border, icon and timer colour when your price is slightly off (or the offer is ageing).",
+		name = "Close price colour",
+		description = "Used when your price is slightly off or the offer is getting old.",
 		section = geSlotsSection,
 		position = 3
 	)
@@ -478,8 +472,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geBorderBad",
-		name = "Off-market colour",
-		description = "Border, icon and timer colour when your price is well off-market (or the offer is stale).",
+		name = "Bad price colour",
+		description = "Used when your price is well off the market or the offer is very old.",
 		section = geSlotsSection,
 		position = 4
 	)
@@ -490,9 +484,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGeChatPrice",
-		name = "Price ladder on chatbox",
-		description = "On the Set-a-price chatbox, show clickable price options (07Flip, a quicker and a more patient "
-			+ "price, and the live market price), the last instant-buy price, and a Clear button.",
+		name = "Show price buttons",
+		description = "Adds clickable prices above the chatbox when you set a GE price.<br>"
+			+ "Also shows the last traded price and a Clear button.",
 		section = geSection,
 		position = 4
 	)
@@ -503,10 +497,10 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geDefaultPrice",
-		name = "Default GE price",
-		description = "Which price auto-fills the Set-a-price chatbox by default: the 07Flip recommended price, "
-			+ "a quicker-filling price, a more patient price, or the live market price. Sells are never auto-filled "
-			+ "below your break-even.",
+		name = "Default price",
+		description = "Which price to fill in.<br>"
+			+ "Quick usually fills faster. Patient usually gets a better price.<br>"
+			+ "Sells are never filled in below your break-even price.",
 		section = geSection,
 		position = 1
 	)
@@ -517,8 +511,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geChatFontType",
-		name = "Price ladder font",
-		description = "Typeface used for the price ladder, Clear button and last-trade line on the GE chatbox.",
+		name = "Button font",
+		description = "The font used for the price buttons.",
 		section = geSection,
 		position = 5
 	)
@@ -529,8 +523,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geChatFontSize",
-		name = "Price ladder font size",
-		description = "Size of the price ladder text on the GE chatbox, in points.",
+		name = "Button font size",
+		description = "How big the price buttons are.",
 		section = geSection,
 		position = 6
 	)
@@ -543,9 +537,8 @@ public interface O7FlipConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "geTooltipBg",
-		name = "Tooltip background",
-		description = "Background colour of the GE offer-setup overlay and the Quick Look hover panel. "
-			+ "Increase the opacity for a more solid, easier-to-read panel.",
+		name = "Panel background",
+		description = "Background colour of the price panel and the Quick Look panel.",
 		section = geOverlaySection,
 		position = 5
 	)
@@ -557,8 +550,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "geQuickKey",
 		name = "Quick price key",
-		description = "While the Set-a-price chatbox is open, press this key to enter the Quick (fills faster) price "
-			+ "for a buy or a sell.",
+		description = "Press this while setting a price to fill in the Quick price.",
 		section = geSection,
 		position = 8
 	)
@@ -570,8 +562,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "geRecKey",
 		name = "07Flip price key",
-		description = "While the Set-a-price chatbox is open, press this key to enter the 07Flip recommended price "
-			+ "for a buy or a sell.",
+		description = "Press this while setting a price to fill in the 07Flip price.",
 		section = geSection,
 		position = 9
 	)
@@ -583,8 +574,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "gePatientKey",
 		name = "Patient price key",
-		description = "While the Set-a-price chatbox is open, press this key to enter the Patient (better price) price "
-			+ "for a buy or a sell.",
+		description = "Press this while setting a price to fill in the Patient price.",
 		section = geSection,
 		position = 10
 	)
@@ -596,10 +586,10 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "geExactGp",
 		name = "Exact GP",
-		description = "Show exact amounts (7,369,625) instead of rounded ones (7.37M) on the chatbox price ladder "
-			+ "and the Quick Look panel.",
-		section = geSection,
-		position = 11
+		description = "Shows full amounts like 7,369,625 instead of 7.37M.<br>"
+			+ "Applies to the sidebar and the Grand Exchange.",
+		section = generalSection,
+		position = 4
 	)
 	default boolean geExactGp()
 	{
@@ -608,9 +598,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geChatOffsetX",
-		name = "Price ladder offset X",
-		description = "Move the chatbox price ladder left (negative) or right (positive), in pixels, "
-			+ "e.g. so it stops overlapping another plugin.",
+		name = "Move buttons left/right",
+		description = "Moves the price buttons, in pixels.<br>"
+			+ "Use a minus number to move left. 0 is the normal position.",
 		section = geSection,
 		position = 12
 	)
@@ -622,8 +612,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "geChatOffsetY",
-		name = "Price ladder offset Y",
-		description = "Move the chatbox price ladder up (negative) or down (positive), in pixels.",
+		name = "Move buttons up/down",
+		description = "Moves the price buttons, in pixels.<br>"
+			+ "Use a minus number to move up. 0 is the normal position.",
 		section = geSection,
 		position = 13
 	)
@@ -635,9 +626,9 @@ public interface O7FlipConfig extends Config
 
 	enum GePriceDefault
 	{
-		SEVEN_FLIP("07Flip recommended"),
-		QUICK("Quick (fills faster)"),
-		PATIENT("Patient (better price)"),
+		SEVEN_FLIP("07Flip price"),
+		QUICK("Quick"),
+		PATIENT("Patient"),
 		MARKET("Live market");
 
 		private final String label;
@@ -656,11 +647,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "autoOpenItemTab",
-		name = "Open Item tab on GE offers",
-		description = "<html>Automatically open the plugin's Item tab showing an item's full detail view "
-			+ "when you pick it on the GE offer setup screen — buying after a search, or selling from your "
-			+ "inventory — or when you open an offer that is already buying or selling."
-			+ "<br>Only happens while the 07Flip sidebar is open.</html>",
+		name = "Open Item tab from the GE",
+		description = "Shows an item's details in the sidebar when you select it on the GE.<br>"
+			+ "Only works while the 07Flip sidebar is open.",
 		section = geSection,
 		position = 3
 	)
@@ -693,8 +682,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "showGpDropOverlay",
-		name = "Show GP drop animation",
-		description = "Show a fading +X gp / -X gp drop near the GE interface each time a flip completes.",
+		name = "Show GP drops",
+		description = "Shows your profit or loss on screen when a flip completes.",
 		section = gpDropSection,
 		position = 0
 	)
@@ -705,9 +694,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "gpDropOffsetX",
-		name = "Offset X",
-		description = "<html>Horizontal position adjustment for the GP drop animation, in pixels.<br>"
-			+ "0 = default (centred on the GE window). Negative moves left, positive moves right.</html>",
+		name = "Move left/right",
+		description = "Moves the GP drop, in pixels.<br>"
+			+ "Use a minus number to move left. 0 is the normal position.",
 		section = gpDropSection,
 		position = 1
 	)
@@ -719,9 +708,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "gpDropOffsetY",
-		name = "Offset Y",
-		description = "<html>Vertical position adjustment for the GP drop animation, in pixels.<br>"
-			+ "0 = default (top of the GE window). Negative moves up, positive moves down.</html>",
+		name = "Move up/down",
+		description = "Moves the GP drop, in pixels.<br>"
+			+ "Use a minus number to move up. 0 is the normal position.",
 		section = gpDropSection,
 		position = 2
 	)
@@ -733,9 +722,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "gpDropPreview",
-		name = "Position preview",
-		description = "<html>Continuously show a sample GP drop so you can see exactly how and where it will<br>"
-			+ "appear while adjusting the settings in this section. <b>Turn this off when you're done.</b></html>",
+		name = "Preview",
+		description = "Keeps showing a sample GP drop while you change these settings.<br>"
+			+ "Turn it off when you're done.",
 		section = gpDropSection,
 		position = 3
 	)
@@ -746,9 +735,8 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "gpDropDurationMs",
-		name = "Animation time (ms)",
-		description = "<html>How long each GP drop lasts, in milliseconds, before it fully fades out.<br>"
-			+ "Default 1500 (1.5 seconds). The rise distance stays the same, so longer = slower drift.</html>",
+		name = "Duration (ms)",
+		description = "How long each GP drop stays on screen. 1000 is one second.",
 		section = gpDropSection,
 		position = 4
 	)
@@ -761,7 +749,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "gpDropFontType",
 		name = "Font",
-		description = "Typeface used for the GP drop text.",
+		description = "The font used for GP drops.",
 		section = gpDropSection,
 		position = 5
 	)
@@ -773,7 +761,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "gpDropFontSize",
 		name = "Font size",
-		description = "Size of the GP drop text, in points.",
+		description = "How big the GP drop text is.",
 		section = gpDropSection,
 		position = 6
 	)
@@ -786,7 +774,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "gpDropProfitColor",
 		name = "Profit colour",
-		description = "Colour of the GP drop text when the completed flip made a profit.",
+		description = "Text colour when a flip makes money.",
 		section = gpDropSection,
 		position = 7
 	)
@@ -798,7 +786,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "gpDropLossColor",
 		name = "Loss colour",
-		description = "Colour of the GP drop text when the completed flip made a loss.",
+		description = "Text colour when a flip loses money.",
 		section = gpDropSection,
 		position = 8
 	)
@@ -810,10 +798,9 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "shareTradeData",
 		name = "Sync trade data with 07flip.com",
-		description = "<html>Send your completed GE trades to 07flip.com so you can view your history<br>"
-			+ "on the website under the Tracker feature. Nothing leaves this machine unless you<br>"
-			+ "have pasted an API key — untick this to keep your trades local only.<br>"
-			+ "<b>Only item ID, quantity, and price are sent — your account name is never included.</b></html>",
+		description = "Sends your GE offers and trades to your Tracker page on 07flip.com.<br>"
+			+ "This includes the item, buy or sell, quantity, price and times.<br>"
+			+ "Your account name is never sent. Nothing is synced without an API key.",
 		section = trackerSection,
 		position = 0
 	)
@@ -824,9 +811,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "activeFillCounter",
-		name = "Fill counter on offer bar",
-		description = "Show how much of each offer has filled (e.g. 1 / 100) on the Grand Exchange progress bar "
-			+ "and under the progress bar on the Trades tab.",
+		name = "Show amount filled",
+		description = "Shows how much of an offer has filled, such as 1/100.<br>"
+			+ "Appears on GE offers and the Trades tab.",
 		section = geSlotsSection,
 		position = 9
 	)
@@ -837,9 +824,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "activeLastFillAge",
-		name = "Time since last buy / sale",
-		description = "Show how long since your own offer last filled a unit inside the progress bar (Grand Exchange "
-			+ "and Trades tab), plus how long since the market's last buy / sale next to the price on the Trades tab.",
+		name = "Show time since last fill",
+		description = "Shows how long ago your offer last bought or sold something.<br>"
+			+ "The Trades tab also shows when anyone last traded the item.",
 		section = geSlotsSection,
 		position = 10
 	)
@@ -851,9 +838,8 @@ public interface O7FlipConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "lastFillColour",
-		name = "Progress bar text colour",
-		description = "Colour of the fill counter and time-since-your-last-fill text drawn on the Grand Exchange "
-			+ "offer progress bars and on the Trades tab rows. Lower the opacity to keep it subtle.",
+		name = "Bar text colour",
+		description = "Colour of the text on offer progress bars.",
 		section = geSlotsSection,
 		position = 11
 	)
@@ -865,7 +851,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabLivePrices",
 		name = "Live prices",
-		description = "Show the live buy/sell/margin/tax/profit/ROI section on the Item tab.",
+		description = "Shows the current buy and sell prices, tax, profit and ROI.",
 		section = itemTabSection,
 		position = 0
 	)
@@ -877,7 +863,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabChart",
 		name = "Price chart",
-		description = "Show the buy/sell price chart (with the 24h / 7d / 30d toggle) on the Item tab.",
+		description = "Shows the buy and sell price chart.",
 		section = itemTabSection,
 		position = 1
 	)
@@ -889,7 +875,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabPriceRange",
 		name = "Price range",
-		description = "Show the 24h / 7d / 90d price range section on the Item tab.",
+		description = "Shows the lowest and highest prices over 24 hours, 7 days and 90 days.",
 		section = itemTabSection,
 		position = 2
 	)
@@ -901,7 +887,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabRecommended",
 		name = "07Flip recommended",
-		description = "Show the 07Flip recommended buy/sell prices section on the Item tab (premium).",
+		description = "Shows 07Flip's recommended buy and sell prices.",
 		section = itemTabSection,
 		position = 3
 	)
@@ -913,8 +899,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabPlan",
 		name = "Your plan",
-		description = "Show the Plan tab's target buy/sell, quantity and fill progress on the Item tab, "
-			+ "for items the optimiser has allocated. Hidden for items that are not in your plan.",
+		description = "Shows your target prices and progress if the item is in your plan.",
 		section = itemTabSection,
 		position = 6
 	)
@@ -926,7 +911,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabScore",
 		name = "07Flip score",
-		description = "Show the 07Flip confidence / tier / signal section on the Item tab.",
+		description = "Shows how highly 07Flip rates the item.",
 		section = itemTabSection,
 		position = 4
 	)
@@ -938,7 +923,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabIndicators",
 		name = "Technical indicators",
-		description = "Show the RSI / MACD / moving averages / % change section on the Item tab (premium).",
+		description = "Shows RSI, MACD, moving averages and price changes. Premium.",
 		section = itemTabSection,
 		position = 5
 	)
@@ -950,7 +935,8 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabLiquidity",
 		name = "Liquidity",
-		description = "Show the buy/sell volume split, imbalance, and fill-time section on the Item tab (premium).",
+		description = "Shows the balance of buyers and sellers, and how fast offers fill.<br>"
+			+ "Premium.",
 		section = itemTabSection,
 		position = 7
 	)
@@ -962,7 +948,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabProjection",
 		name = "Projection",
-		description = "Show the 30-day / 3-month projection bands on the Item tab (premium).",
+		description = "Shows the price range expected over 30 days and 3 months. Premium.",
 		section = itemTabSection,
 		position = 9
 	)
@@ -974,7 +960,7 @@ public interface O7FlipConfig extends Config
 	@ConfigItem(
 		keyName = "itemTabVolume",
 		name = "Volume",
-		description = "Show the hourly / daily trade volume section on the Item tab.",
+		description = "Shows how many are traded per hour and per day.",
 		section = itemTabSection,
 		position = 10
 	)
@@ -1014,9 +1000,9 @@ public interface O7FlipConfig extends Config
 
 	@ConfigItem(
 		keyName = "defaultChartPeriod",
-		name = "Default chart timeframe",
-		description = "Which Buy/Sell chart period loads by default on the Item tab. "
-			+ "Falls back to 24h when the chosen period has no data for an item.",
+		name = "Default chart period",
+		description = "Which chart opens first on the Item tab.<br>"
+			+ "Uses 24 hours if there's no data for the one you pick.",
 		section = itemTabSection,
 		position = 12
 	)

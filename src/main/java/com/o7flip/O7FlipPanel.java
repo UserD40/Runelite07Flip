@@ -1024,7 +1024,7 @@ public class O7FlipPanel extends PluginPanel
 		if (!hasKey)
 		{
 			favouritesListPanel.add(emptyLabel("API key required",
-				"Paste your 07flip.com API key into the plugin config to use favourites."));
+				"Paste your 07flip.com API key into the plugin settings to use favourites."));
 		}
 		else
 		{
@@ -2049,7 +2049,7 @@ public class O7FlipPanel extends PluginPanel
 		if (config != null && config.capitalFilterDisabled())
 		{
 			capitalToggle.setEnabled(false);
-			capitalToggle.setToolTipText("Capital filter disabled in plugin settings.");
+			capitalToggle.setToolTipText("The capital filter is turned off in the plugin settings.");
 		}
 		else
 		{
@@ -2616,6 +2616,18 @@ public class O7FlipPanel extends PluginPanel
 		if (p != null)
 		{
 			p.show(insights);
+		}
+	}
+
+	public void refreshPrices()
+	{
+		refreshAgeRows();
+		renderOther(filtered());
+		renderMyFlips();
+		refreshInsightsSections();
+		if (optShowingHistory)
+		{
+			renderCompletedPositionsHistory();
 		}
 	}
 
@@ -3320,7 +3332,7 @@ public class O7FlipPanel extends PluginPanel
 		long price = O7FlipPlugin.nextFlipPrice(f, isPremium);
 		long profitEach = O7FlipPlugin.nextFlipUnitProfit(f, isPremium);
 		JLabel info = new JLabel("Buy " + FlipItemPanel.formatGp(qty) + "  ·  +"
-			+ FlipItemPanel.formatGpCompact(profitEach * qty));
+			+ FlipItemPanel.formatPrice(profitEach * qty));
 		info.setFont(Fonts.SM);
 		info.setForeground(new Color(0xCCCCCC));
 		info.setToolTipText("Buy " + FlipItemPanel.formatGp(qty) + " at " + FlipItemPanel.formatGp(price)
@@ -4150,10 +4162,10 @@ public class O7FlipPanel extends PluginPanel
 		String profitColor = cp.profit >= 0 ? "#00C27A" : "#E85050";
 		StringBuilder sub = new StringBuilder("<html>")
 			.append("<font color='").append(profitColor).append("'><b>")
-			.append(cp.profit >= 0 ? "+" : "").append(FlipItemPanel.formatGpCompact(cp.profit))
-			.append("</b></font><font color='#888888'> · ")
+			.append(cp.profit >= 0 ? "+" : "").append(FlipItemPanel.formatPrice(cp.profit))
+			.append("</b></font><font color='#888888'>").append(FlipItemPanel.isExactGp() ? "<br>" : " · ")
 			.append(FlipItemPanel.formatGp(cp.qty)).append(" @ ")
-			.append(FlipItemPanel.formatGpCompact(cp.qty > 0 ? cp.buyGp / cp.qty : 0))
+			.append(FlipItemPanel.formatPrice(cp.qty > 0 ? cp.buyGp / cp.qty : 0))
 			.append("</font>");
 		if (cp.fillHours != null)
 		{

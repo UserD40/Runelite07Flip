@@ -48,6 +48,7 @@ import java.awt.event.MouseEvent;
 
 public class FlipItemPanel extends JPanel
 {
+	private static volatile boolean exactGp;
 	private static final Color ODD_BG   = new Color(0x272727);
 	private static final Color HOVER_BG = new Color(0x3A3A3A);
 	private static final Color GREEN    = new Color(0x00C27A);
@@ -107,7 +108,7 @@ public class FlipItemPanel extends JPanel
 		nameRow.add(tags, BorderLayout.EAST);
 
 		final long buyShown = band ? flip.bandFloor : flip.buyPrice;
-		String buyHtml = "<html><b>Buy:</b>  " + formatGpCompact(buyShown) + "</html>";
+		String buyHtml = "<html><b>Buy:</b>  " + formatPrice(buyShown) + "</html>";
 		JLabel buyLabel = new JLabel(buyHtml);
 		buyLabel.setFont(Fonts.SM);
 		buyLabel.setForeground(new Color(0xFF7070));
@@ -135,7 +136,7 @@ public class FlipItemPanel extends JPanel
 				? flip.recBuyPrice : flip.buyPrice);
 
 		final long sellShown = band ? flip.bandCeiling : flip.sellPrice;
-		String sellHtml = "<html><b>Sell:</b>  " + formatGpCompact(sellShown) + "</html>";
+		String sellHtml = "<html><b>Sell:</b>  " + formatPrice(sellShown) + "</html>";
 		JLabel sellLabel = new JLabel(sellHtml);
 		sellLabel.setFont(Fonts.SM);
 		sellLabel.setForeground(GREEN);
@@ -165,7 +166,7 @@ public class FlipItemPanel extends JPanel
 		{
 			long bp = flip.bandProfit != null ? flip.bandProfit : 0L;
 			long bm = flip.bandMargin != null ? flip.bandMargin : 0L;
-			profitLabel = new JLabel("<html><font color='#00C27A'><b>+" + formatGpCompact(bp) + "</b></font>"
+			profitLabel = new JLabel("<html><font color='#00C27A'><b>+" + formatPrice(bp) + "</b></font>"
 				+ "  <font color='#888888'>· " + formatGpCompact(bm) + "/ea ("
 				+ String.format("%.1f", flip.bandMarginPct) + "%)</font></html>");
 			profitLabel.setForeground(GREEN);
@@ -194,7 +195,7 @@ public class FlipItemPanel extends JPanel
 			String profitColor = flip.profit >= 0 ? "#00C27A" : "#E85050";
 			String profitSign  = flip.profit >= 0 ? "+" : "";
 			profitLabel = new JLabel("<html><font color='" + profitColor + "'>"
-				+ profitSign + formatGpCompact(flip.profit) + "</font></html>");
+				+ profitSign + formatPrice(flip.profit) + "</font></html>");
 			profitLabel.setForeground(flip.profit >= 0 ? GREEN : new Color(0xE85050));
 
 			tip.append("Market margin: <font color='").append(profitColor).append("'>")
@@ -390,9 +391,30 @@ public class FlipItemPanel extends JPanel
 		return String.format("%,d", amount);
 	}
 
-	public static String formatGp(long amount, boolean exact)
+	static JPanel splitRow(JLabel left, JLabel right)
 	{
-		return exact ? formatGp(amount) : formatGpCompact(amount);
+		JPanel row = new JPanel(new BorderLayout(6, 0));
+		row.setOpaque(false);
+		row.setAlignmentX(Component.LEFT_ALIGNMENT);
+		row.add(left, BorderLayout.CENTER);
+		row.add(right, BorderLayout.EAST);
+		row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
+		return row;
+	}
+
+	public static void setExactGp(boolean exact)
+	{
+		exactGp = exact;
+	}
+
+	public static boolean isExactGp()
+	{
+		return exactGp;
+	}
+
+	public static String formatPrice(long amount)
+	{
+		return exactGp ? formatGp(amount) : formatGpCompact(amount);
 	}
 
 	public static String formatMinutes(int minutes)
