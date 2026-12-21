@@ -390,6 +390,11 @@ public class FlipItemPanel extends JPanel
 		return String.format("%,d", amount);
 	}
 
+	public static String formatGp(long amount, boolean exact)
+	{
+		return exact ? formatGp(amount) : formatGpCompact(amount);
+	}
+
 	public static String formatMinutes(int minutes)
 	{
 		if (minutes < 60)

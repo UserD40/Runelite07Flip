@@ -225,6 +225,11 @@ public class O7FlipPlugin extends Plugin
 	private volatile long bankAccount = Long.MIN_VALUE;
 	private volatile Map<Integer, Integer> nextFlipQty = Collections.emptyMap();
 	private final Set<Integer> nextFlipSkipped = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	private static final long NEXT_FLIP_PIN_MS = 15 * 60_000L;
+	private volatile FlipItem nextFlipPinned;
+	private volatile int nextFlipPinnedQty;
+	private volatile long nextFlipPinnedMs;
+	private boolean geQtyFilled;
 
 	private final java.util.concurrent.ConcurrentHashMap<Integer, com.o7flip.model.Models.RecommendedPrices> recPriceCache
 		= new java.util.concurrent.ConcurrentHashMap<>();
@@ -1686,10 +1691,12 @@ public class O7FlipPlugin extends Plugin
 		{
 			gePriceKeysActive = false;
 			gePriceInputFilled = false;
+			geQtyFilled = false;
 			geAutoFilledKey = -1;
 			offerEnteredKey = -1;
 			return;
 		}
+		fillNextFlipQty();
 		gePriceKeysActive = isGePriceEntryOpen();
 		if (!gePriceKeysActive)
 		{
@@ -1752,6 +1759,21 @@ public class O7FlipPlugin extends Plugin
 		}
 		offerLinesSig = sig;
 		SwingUtilities.invokeLater(() -> panel.updateOfferLines(offers, setupItemId, offer, setupSell));
+	}
+
+	private void fillNextFlipQty()
+	{
+		FlipItem pin = nextFlipPinned;
+		if (geQtyFilled || pin == null || isGeSellSetup() || !isGeQuantityEntryOpen()
+			|| resolveItemIdFromSetupWidget() != pin.itemId)
+		{
+			return;
+		}
+		geQtyFilled = true;
+		if (config.autoFillGePrice())
+		{
+			setPriceInput(nextFlipPinnedQty);
+		}
 	}
 
 	private void autoFillPriceInput(long price)
@@ -2882,12 +2904,19 @@ public class O7FlipPlugin extends Plugin
 				inSlots.add(s.itemId);
 			}
 		}
+		FlipItem pin = nextFlipPinned;
+		if (pin != null && (inSlots.contains(pin.itemId) || nextFlipSkipped.contains(pin.itemId)
+			|| System.currentTimeMillis() - nextFlipPinnedMs > NEXT_FLIP_PIN_MS))
+		{
+			nextFlipPinned = pin = null;
+		}
 		long cash = detectedCash();
 		Map<Integer, Integer> qtys = new HashMap<>();
 		List<FlipItem> picks = new ArrayList<>();
 		for (FlipItem f : rows)
 		{
-			if (inSlots.contains(f.itemId) || isBlocked(f.itemId) || nextFlipSkipped.contains(f.itemId))
+			if (inSlots.contains(f.itemId) || isBlocked(f.itemId) || nextFlipSkipped.contains(f.itemId)
+				|| pin != null && pin.itemId == f.itemId)
 			{
 				continue;
 			}
@@ -2901,6 +2930,11 @@ public class O7FlipPlugin extends Plugin
 		picks.sort((a, b) -> Long.compare(
 			nextFlipUnitProfit(b, premium) * qtys.get(b.itemId),
 			nextFlipUnitProfit(a, premium) * qtys.get(a.itemId)));
+		if (pin != null)
+		{
+			qtys.put(pin.itemId, nextFlipPinnedQty);
+			picks.add(0, pin);
+		}
 		nextFlipQty = qtys;
 		return picks.size() > max ? new ArrayList<>(picks.subList(0, max)) : picks;
 	}
@@ -2923,6 +2957,14 @@ public class O7FlipPlugin extends Plugin
 	public void skipNextFlip(int itemId)
 	{
 		nextFlipSkipped.add(itemId);
+	}
+
+	public void queueNextFlipBuy(FlipItem f, long price, int qty)
+	{
+		nextFlipPinnedQty = qty;
+		nextFlipPinnedMs = System.currentTimeMillis();
+		nextFlipPinned = f;
+		queueGeBuy(f.itemId, price, f.name);
 	}
 
 	public void refreshNextFlip()

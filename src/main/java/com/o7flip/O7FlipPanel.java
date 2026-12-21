@@ -3327,9 +3327,9 @@ public class O7FlipPanel extends PluginPanel
 			+ " gp for about +" + FlipItemPanel.formatGp(profitEach * qty) + " gp after tax");
 
 		JButton buy = pillButton("Buy");
-		buy.setToolTipText("Queue this buy on the GE; the quantity prompt then offers Next flip: "
-			+ FlipItemPanel.formatGp(qty));
-		buy.addActionListener(e -> plugin.queueGeBuy(f.itemId, price, f.name));
+		buy.setToolTipText("Queue this buy on the GE; the quantity prompt then fills in "
+			+ FlipItemPanel.formatGp(qty) + ". This pick stays put until the offer is placed.");
+		buy.addActionListener(e -> plugin.queueNextFlipBuy(f, price, qty));
 		JButton skip = pillButton("Skip");
 		skip.addActionListener(e ->
 		{
