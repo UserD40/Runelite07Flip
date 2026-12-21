@@ -292,7 +292,8 @@ public interface O7FlipConfig extends Config
 		keyName = "autoFillGePrice",
 		name = "Auto-fill GE price",
 		description = "<html>Automatically type the recommended price into the GE custom price input "
-			+ "when you set up a buy or sell, and when you pick a price from the overlay.<br>"
+			+ "when you set up a buy or sell, and when you pick a price from the overlay. Also fills the "
+			+ "quantity of a Next flip buy.<br>"
 			+ "Turn this off to enter every price yourself — the plugin will not write to the GE "
 			+ "price field. The overlay still shows the recommended buy/sell prices for reference.</html>",
 		section = geSection,
@@ -590,6 +591,46 @@ public interface O7FlipConfig extends Config
 	default Keybind gePatientKey()
 	{
 		return new Keybind(KeyEvent.VK_P, 0);
+	}
+
+	@ConfigItem(
+		keyName = "geExactGp",
+		name = "Exact GP",
+		description = "Show exact amounts (7,369,625) instead of rounded ones (7.37M) on the chatbox price ladder "
+			+ "and the Quick Look panel.",
+		section = geSection,
+		position = 11
+	)
+	default boolean geExactGp()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "geChatOffsetX",
+		name = "Price ladder offset X",
+		description = "Move the chatbox price ladder left (negative) or right (positive), in pixels, "
+			+ "e.g. so it stops overlapping another plugin.",
+		section = geSection,
+		position = 12
+	)
+	@Range(min = -500, max = 500)
+	default int geChatOffsetX()
+	{
+		return 0;
+	}
+
+	@ConfigItem(
+		keyName = "geChatOffsetY",
+		name = "Price ladder offset Y",
+		description = "Move the chatbox price ladder up (negative) or down (positive), in pixels.",
+		section = geSection,
+		position = 13
+	)
+	@Range(min = -500, max = 500)
+	default int geChatOffsetY()
+	{
+		return 0;
 	}
 
 	enum GePriceDefault

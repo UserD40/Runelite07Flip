@@ -443,7 +443,8 @@ public class GeQuickLookOverlay extends Overlay
 
 		Integer age = plugin.marketAgeMinutes(snap.itemId, snap.isBuy());
 		panel.getChildren().add(line("Market",
-			FlipItemPanel.formatGpCompact(c.buyPrice) + " > " + FlipItemPanel.formatGpCompact(c.sellPrice)
+			FlipItemPanel.formatGp(c.buyPrice, config.geExactGp()) + " > "
+				+ FlipItemPanel.formatGp(c.sellPrice, config.geExactGp())
 				+ (age != null ? " · " + ageCompact(age) : ""), INFO));
 		panel.getChildren().add(line("Yours", FlipItemPanel.formatGp(snap.price) + " gp", Color.WHITE));
 		if (boughtAt > 0)

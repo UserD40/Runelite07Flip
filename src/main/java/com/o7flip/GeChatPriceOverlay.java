@@ -114,6 +114,8 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 		FontMetrics fm = graphics.getFontMetrics();
 		final int chipH = fm.getHeight();
 		Rectangle ib = input.getBounds();
+		ib.translate(config.geChatOffsetX(), config.geChatOffsetY());
+		boolean exact = config.geExactGp();
 
 		if (!priceOpen)
 		{
@@ -162,7 +164,7 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 		int totalChipW = 0;
 		for (Chip c : chips)
 		{
-			c.label = c.tag + " " + FlipItemPanel.formatGpCompact(c.price);
+			c.label = c.tag + " " + FlipItemPanel.formatGp(c.price, exact);
 			c.w = fm.stringWidth(c.label);
 			totalChipW += c.w;
 		}
@@ -199,7 +201,7 @@ public class GeChatPriceOverlay extends Overlay implements MouseListener, KeyLis
 		}
 		for (Chip c : chips)
 		{
-			drawPriceItem(graphics, fm, c.tag + " ", FlipItemPanel.formatGpCompact(c.price), "",
+			drawPriceItem(graphics, fm, c.tag + " ", FlipItemPanel.formatGp(c.price, exact), "",
 				cx, priceTop, chipH, c.price);
 			cx += c.w + gap;
 		}
