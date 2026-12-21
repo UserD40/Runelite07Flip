@@ -19,7 +19,7 @@ Most of the plugin works out of the box. An API key from [07flip.com](https://07
 
 To get an API key: sign up at [07flip.com](https://07flip.com), log in with Discord, click your Discord icon (top-right) and select **View API Key**. Paste it into the plugin's General config section.
 
-**No player data is ever sent to 07flip.com.** The optional My Trades website sync transmits only item ID, quantity and price — your account name is never included.
+**Your account name is never sent to 07flip.com.** With an API key, the My Trades website sync sends your GE offers and trades: item, buy or sell, quantity, price and times. You can turn it off under Trade sync.
 
 ## ✨ Sidebar panel
 
@@ -31,7 +31,7 @@ Open the panel from the **07Flip** icon in the RuneLite sidebar. Every tab can b
 - **Alerts** *(premium)* — conviction-tier merch alerts with target/current/start price, hold time and a sparkline. A **Successful** sub-tab (free to view) tracks alerts that hit target.
 - **Moon** / **Barrows** *(premium)* — pieces and sets profitable to buy broken, repair at the POH armour stand, and resell. Net profit uses your configured Smithing level.
 - **Decant** — the most profitable potion (4)→(3)→(2)→(1) decanting opportunities across the live GE market.
-- **My Trades** — records every GE buy/sell that completes while the plugin runs: live offer progress, FIFO-matched profit per flip, stats (total/today/best/worst, win rate, ROI, tax paid) and activity. Stored locally; persists across sessions. With an API key and **Share trade data** opted in, completed trades also sync to your website account (item ID + qty + price only).
+- **My Trades** — records every GE buy/sell that completes while the plugin runs: live offer progress, FIFO-matched profit per flip, stats (total/today/best/worst, win rate, ROI, tax paid) and activity. Stored locally; persists across sessions. With an API key and **Sync trade data with 07flip.com** on, your offers and trades also sync to your website account.
 
 ## 🎯 Grand Exchange integration
 
@@ -45,7 +45,7 @@ Layered directly into the GE interface; none require an API key.
 
 ## ⚙️ Configuration
 
-Open the RuneLite config (wrench icon) → **07Flip**, grouped into General, Panel tabs, Tab order, Grand Exchange integration, and Trade tracker sections. Key options: API key, refresh interval (60–600 s), Smithing level (repair cost), personalised flips by cash stack, per-tab visibility, GE overlay toggles, and opt-in website sync.
+Open the RuneLite config (wrench icon) → **07Flip**, grouped into General, Item tab, Setting a GE price, GE price panel, GE offers, Inventory, GP drops and Trade sync. Key options: API key, exact GP amounts, price auto-fill, price button position, GE overlay toggles, and website sync.
 
 ## 🚀 Getting started
 

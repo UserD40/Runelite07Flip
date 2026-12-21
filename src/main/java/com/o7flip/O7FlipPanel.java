@@ -1024,7 +1024,7 @@ public class O7FlipPanel extends PluginPanel
 		if (!hasKey)
 		{
 			favouritesListPanel.add(emptyLabel("API key required",
-				"Paste your 07flip.com API key into the plugin config to use favourites."));
+				"Paste your 07flip.com API key into the plugin settings to use favourites."));
 		}
 		else
 		{
@@ -2049,7 +2049,7 @@ public class O7FlipPanel extends PluginPanel
 		if (config != null && config.capitalFilterDisabled())
 		{
 			capitalToggle.setEnabled(false);
-			capitalToggle.setToolTipText("Capital filter disabled in plugin settings.");
+			capitalToggle.setToolTipText("The capital filter is turned off in the plugin settings.");
 		}
 		else
 		{

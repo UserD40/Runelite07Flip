@@ -760,7 +760,7 @@ public class InsightsPanel extends JPanel
 		{
 			VectorIcon.apply(starLabel, "☆", VectorIcon.Kind.STAR_OUTLINE, 18, new Color(0x444444));
 			starLabel.setForeground(new Color(0x444444));
-			starLabel.setToolTipText("<html>Paste your 07flip.com API key in the plugin config<br>"
+			starLabel.setToolTipText("<html>Paste your 07flip.com API key in the plugin settings<br>"
 				+ "to use favourites.</html>");
 		}
 		else if (favourited)

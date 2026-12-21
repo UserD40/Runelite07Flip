@@ -85,7 +85,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 @PluginDescriptor(
-	name = "07flip",
+	name = "07Flip",
 	description = "Live GE flips, price dump signals, and price alerts from 07flip.com",
 	tags = {"flipping", "grand exchange", "ge", "money making", "merching", "07flip"}
 )
@@ -1085,7 +1085,7 @@ public class O7FlipPlugin extends Plugin
 
 		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "icon.png");
 		navButton = NavigationButton.builder()
-			.tooltip("07flip")
+			.tooltip("07Flip")
 			.icon(icon)
 			.priority(5)
 			.panel(panel)
@@ -3508,7 +3508,7 @@ public class O7FlipPlugin extends Plugin
 		lastUnauthorizedNoticeAt = now;
 		SwingUtilities.invokeLater(() ->
 			notifier.notify("Your 07Flip API key was rejected. Your trades are still recorded locally — "
-				+ "open the plugin config, paste a fresh key from 07flip.com/account, and they will sync."));
+				+ "open the plugin settings, paste a fresh key from 07flip.com/account, and they will sync."));
 	}
 
 	public void syncMissedTrades()
