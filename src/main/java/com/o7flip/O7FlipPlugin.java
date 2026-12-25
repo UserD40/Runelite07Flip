@@ -1561,6 +1561,11 @@ public class O7FlipPlugin extends Plugin
 		return firstItemIdInWidget(client.getWidget(InterfaceID.GeOffers.SETUP));
 	}
 
+	static boolean isRealItem(int itemId)
+	{
+		return itemId > 0 && itemId != ItemID.BLANKOBJECT;
+	}
+
 	private static int firstItemIdInWidget(Widget root)
 	{
 		if (root == null || root.isHidden())
@@ -1574,7 +1579,7 @@ public class O7FlipPlugin extends Plugin
 			{
 				if (w == null) continue;
 				int id = w.getItemId();
-				if (id > 0) return id;
+				if (isRealItem(id)) return id;
 			}
 		}
 		Widget[] stat = root.getStaticChildren();
@@ -1584,14 +1589,14 @@ public class O7FlipPlugin extends Plugin
 			{
 				if (w == null) continue;
 				int id = w.getItemId();
-				if (id > 0) return id;
+				if (isRealItem(id)) return id;
 				Widget[] grand = w.getDynamicChildren();
 				if (grand == null) continue;
 				for (Widget g : grand)
 				{
 					if (g == null) continue;
 					int gid = g.getItemId();
-					if (gid > 0) return gid;
+					if (isRealItem(gid)) return gid;
 				}
 			}
 		}
@@ -1608,7 +1613,7 @@ public class O7FlipPlugin extends Plugin
 		clearOverlayQueue();
 
 		int searchedItemId = client.getVarpValue(VarPlayerID.TRADINGPOST_SEARCH);
-		int currentItemId = searchedItemId > 0 ? searchedItemId : resolveItemIdFromSetupWidget();
+		int currentItemId = isRealItem(searchedItemId) ? searchedItemId : resolveItemIdFromSetupWidget();
 		long price = -1;
 
 		if (pendingGeSetPrice != -1)
@@ -1854,7 +1859,7 @@ public class O7FlipPlugin extends Plugin
 	public int currentGeSetupItemId()
 	{
 		int searched = client.getVarpValue(VarPlayerID.TRADINGPOST_SEARCH);
-		if (searched > 0)
+		if (isRealItem(searched))
 		{
 			return searched;
 		}

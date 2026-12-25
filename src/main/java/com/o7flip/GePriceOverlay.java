@@ -308,7 +308,7 @@ public class GePriceOverlay extends Overlay
 	private int resolveCurrentItemId(Widget setup)
 	{
 		int searchItemId = client.getVarpValue(VarPlayerID.TRADINGPOST_SEARCH);
-		if (searchItemId > 0)
+		if (O7FlipPlugin.isRealItem(searchItemId))
 		{
 			return searchItemId;
 		}
@@ -318,7 +318,7 @@ public class GePriceOverlay extends Overlay
 			for (Widget w : children)
 			{
 				int id = w.getItemId();
-				if (id > 0)
+				if (O7FlipPlugin.isRealItem(id))
 				{
 					return id;
 				}
@@ -330,7 +330,7 @@ public class GePriceOverlay extends Overlay
 			for (Widget w : staticChildren)
 			{
 				int id = w.getItemId();
-				if (id > 0)
+				if (O7FlipPlugin.isRealItem(id))
 				{
 					return id;
 				}
